@@ -1,19 +1,17 @@
 {
   description = "catchlight-mytutorial";
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    flake-utils.url = "github:numtide/flake-utils";
-  };
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
   outputs =
-    inputs:
-    inputs.flake-utils.lib.eachDefaultSystem (
-      system:
-      let
-        pkgs = inputs.nixpkgs.legacyPackages.${system};
-        inherit (pkgs) lib stdenv;
-
-        editorLibs = lib.optionals stdenv.isLinux (
+    { nixpkgs, ... }:
+    let
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
+    in
+    {
+      devShells.${system}.default = pkgs.mkShell {
+        packages = [ pkgs.bun ];
+        env.LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath (
           with pkgs;
           [
             libxkbcommon # NEEDED: libxkbcommon.so.0, libxkbcommon-x11.so.0
@@ -23,15 +21,7 @@
             wayland # dlopen: libwayland-client.so.0（only need Wayland session）
           ]
         );
-      in
-      {
-        devShells.default = pkgs.mkShell {
-          packages = with pkgs; [ bun ];
-          env = lib.optionalAttrs stdenv.isLinux {
-            LD_LIBRARY_PATH = lib.makeLibraryPath editorLibs;
-          };
-        };
-      }
-    );
+      };
+    };
 }
 
