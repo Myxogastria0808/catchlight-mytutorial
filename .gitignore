@@ -1,3 +1,6 @@
 # nix
 /.direnv
 
+# javascript
+/node_modules
+

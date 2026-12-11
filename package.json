@@ -1,0 +1,19 @@
+{
+  "name": "catchlight-mytutorial",
+  "private": true,
+  "type": "module",
+  "module": "index.ts",
+  "scripts": {
+    "dev": "bunx --bun catchlight-editor"
+  },
+  "dependencies": {
+    "@catchlight/editor": "^0.11.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  }
+}
+
